@@ -1,58 +1,44 @@
-import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import * as React from "react";
+import { webLightTheme } from "@fluentui/react-components";
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
-import { SelectColorButton, Iprops } from "./controls/SelectColorButton"
-import { getColorFromString, IColor } from 'office-ui-fabric-react/lib';
+import { Appearance, ColorPicker as ColorPickerView } from "./ColorPicker";
+import { parsePalette } from "./color";
 
-export class colorPicker implements ComponentFramework.StandardControl<IInputs, IOutputs> {
-	private _color: string;
-	private _notifyOutputChanged: () => void;
-	private _context: ComponentFramework.Context<IInputs>;
-	private _container: HTMLDivElement;
-	private _props: Iprops;
+export class ColorPicker implements ComponentFramework.ReactControl<IInputs, IOutputs> {
+    private notifyOutputChanged: () => void;
+    private value: string | null = null;
 
-	private _updateColor(_color: string) {
-		this._color = _color.toUpperCase();
-		this._notifyOutputChanged();
-	}
+    public init(context: ComponentFramework.Context<IInputs>, notifyOutputChanged: () => void): void {
+        this.notifyOutputChanged = notifyOutputChanged;
+    }
 
-	constructor() {
+    public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
+        const p = context.parameters;
+        const field = p.colorValue;
+        this.value = field.raw ?? null;
 
-	}
+        return React.createElement(ColorPickerView, {
+            value: this.value,
+            palette: parsePalette(p.palette.raw),
+            allowCustom: p.allowCustom.raw !== "no",
+            appearance: (p.appearance.raw as Appearance) || "filled-darker",
+            disabled: context.mode.isControlDisabled || field.security?.editable === false,
+            masked: field.security?.readable === false,
+            theme: context.fluentDesignLanguage?.tokenTheme ?? webLightTheme,
+            getString: (key: string) => context.resources.getString(key),
+            onChange: (v: string | null) => {
+                this.value = v;
+                this.notifyOutputChanged();
+            },
+        });
+    }
 
-	public init(context: ComponentFramework.Context<IInputs>, notifyOutputChanged: () => void, state: ComponentFramework.Dictionary, container: HTMLDivElement) {
-		this._context = context;
-		this._container = container;
-		this._notifyOutputChanged = notifyOutputChanged;
-		this._color = "#FFFFFF";
-	}
+    public getOutputs(): IOutputs {
+        // null clears the field; the generated type only says string | undefined.
+        return { colorValue: this.value as string };
+    }
 
-	public updateView(context: ComponentFramework.Context<IInputs>): void {
-		this._context = context;
-		if (context.parameters.codigoColor.raw! != "val" || "") {
-			if (getColorFromString(context.parameters.codigoColor.raw!)) {
-				this._color = context.parameters.codigoColor.raw!;
-			}
-		}
-		this._props = {
-			color: this._color,
-			pcfContext: this._context,
-			updateColor: this._updateColor.bind(this)
-		}
-		ReactDOM.render(
-			React.createElement(SelectColorButton, this._props),
-			this._container,
-		)
-	}
-
-	public getOutputs(): IOutputs {
-		return {
-			codigoColor: this._color
-		}
-	}
-
-	public destroy(): void {
-		ReactDOM.unmountComponentAtNode(this._container)
-	}
-
+    public destroy(): void {
+        // Nothing to clean up: the platform unmounts the React tree.
+    }
 }

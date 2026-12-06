@@ -1,16 +1,36 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control 
-    namespace="ftk.PCFControls" 
-    constructor="colorPicker" 
-    version="0.0.1" 
-    display-name-key="colorPicker" 
-    description-key="colorPicker description" 
-    control-type="standard">
-    <property name="codigoColor" display-name-key="Codigo de Color" description-key="codigoColor" of-type="SingleLine.Text" usage="bound" required="true" />
+  <control namespace="PcfRevamp" constructor="ColorPicker" version="2.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
+    <!-- Stores the color as #RRGGBB text -->
+    <property name="colorValue" display-name-key="Value_Name" description-key="Value_Desc"
+              of-type="SingleLine.Text" usage="bound" required="true" />
+
+    <property name="palette" display-name-key="Palette_Name" description-key="Palette_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+
+    <property name="allowCustom" display-name-key="Custom_Name" description-key="Custom_Desc"
+              of-type="Enum" usage="input" required="false" default-value="yes">
+      <value name="yes" display-name-key="Option_Yes">yes</value>
+      <value name="no" display-name-key="Option_No">no</value>
+    </property>
+
+    <property name="appearance" display-name-key="Appearance_Name" description-key="Appearance_Desc"
+              of-type="Enum" usage="input" required="false" default-value="filledDarker">
+      <value name="filledDarker" display-name-key="Appearance_FilledDarker">filled-darker</value>
+      <value name="outline" display-name-key="Appearance_Outline">outline</value>
+      <value name="underline" display-name-key="Appearance_Underline">underline</value>
+      <value name="filledLighter" display-name-key="Appearance_FilledLighter">filled-lighter</value>
+    </property>
+
     <resources>
-      <code path="index.ts" order="1"/>
-      <img path="res/img/preview.png" />
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/ColorPicker.3082.resx" version="1.0.0" />
+      <resx path="strings/ColorPicker.1033.resx" version="1.0.0" />
     </resources>
   </control>
 </manifest>
