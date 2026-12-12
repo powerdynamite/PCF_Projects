@@ -1,31 +1,32 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="ftk.PCFControls" constructor="colorizedGrid" version="0.0.1" display-name-key="colorizedGrid" description-key="colorizedGrid description" control-type="standard">
-    <!-- dataset node represents a set of entity records on CDS; allow more than one datasets -->
-    <data-set name="sampleDataSet" display-name-key="Dataset_Display_Key">
-      <!-- 'property-set' node represents a unique, configurable property that each record in the dataset must provide. -->
-      <!-- UNCOMMENT TO ADD PROPERTY-SET NODE
-      <property-set name="samplePropertySet" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type="SingleLine.Text" usage="bound" required="true" />
-      -->
-    </data-set>
+  <!-- 0.0.1 was an empty starter, so there is nothing to upgrade from; PcfRevamp matches the other controls in this repo. -->
+  <control namespace="PcfRevamp" constructor="ColorizedGrid" version="1.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
+    <data-set name="records" display-name-key="Grid_Name" />
+
+    <property name="colorColumn" display-name-key="Column_Name" description-key="Column_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="colorRules" display-name-key="Rules_Name" description-key="Rules_Desc"
+              of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="colorTarget" display-name-key="Target_Name" description-key="Target_Desc"
+              of-type="Enum" usage="input" required="false" default-value="cell">
+      <value name="cell" display-name-key="Option_Cell">cell</value>
+      <value name="row" display-name-key="Option_Row">row</value>
+    </property>
+    <property name="showLegend" display-name-key="Legend_Name" description-key="Legend_Desc"
+              of-type="Enum" usage="input" required="false" default-value="yes">
+      <value name="yes" display-name-key="Option_Yes">yes</value>
+      <value name="no" display-name-key="Option_No">no</value>
+    </property>
+
     <resources>
-      <code path="index.ts" order="1"/>
-      <!-- UNCOMMENT TO ADD MORE RESOURCES
-      <css path="css/colorizedGrid.css" order="1" />
-      <resx path="strings/colorizedGrid.1033.resx" version="1.0.0" />
-      -->
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/ColorizedGrid.1033.resx" version="1.0.0" />
     </resources>
-    <!-- UNCOMMENT TO ENABLE THE SPECIFIED API
-    <feature-usage>
-      <uses-feature name="Device.captureAudio" required="true" />
-      <uses-feature name="Device.captureImage" required="true" />
-      <uses-feature name="Device.captureVideo" required="true" />
-      <uses-feature name="Device.getBarcodeValue" required="true" />
-      <uses-feature name="Device.getCurrentPosition" required="true" />
-      <uses-feature name="Device.pickFile" required="true" />
-      <uses-feature name="Utility" required="true" />
-      <uses-feature name="WebAPI" required="true" />
-    </feature-usage>
-    -->
   </control>
 </manifest>
