@@ -57,7 +57,7 @@ export class datetimePicker implements ComponentFramework.ReactControl<IInputs, 
             theme: context.fluentDesignLanguage?.tokenTheme ?? webLightTheme,
             getString: s,
             onChange: (w) => {
-                this.value = w ? valueOf(w, mode, offset) : null;
+                this.value = w ? valueOf(w) : null;
                 this.notifyOutputChanged();
             },
         });

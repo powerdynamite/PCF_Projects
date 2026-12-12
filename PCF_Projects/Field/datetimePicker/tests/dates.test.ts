@@ -96,13 +96,15 @@ test("time zones: user local columns show the user's Dataverse zone", () => {
     const karachi = () => 300; // UTC+5
     const value = new Date(Date.UTC(2026, 11, 12, 20, 30)); // 20:30 UTC
     assert.deepEqual(wallAt(value, "zone", karachi), { y: 2026, m: 11, d: 13, h: 1, min: 30 });
-    assert.equal(valueOf({ y: 2026, m: 11, d: 13, h: 1, min: 30 }, "zone", karachi).toISOString(), value.toISOString());
     // A zone with daylight saving: New York is UTC-4 until 1 Nov 2026, then UTC-5.
     const ny = (d: Date) => (d.getTime() < Date.UTC(2026, 10, 1, 6) ? -240 : -300);
-    assert.equal(valueOf({ y: 2026, m: 9, d: 31, h: 9, min: 0 }, "zone", ny).toISOString(), "2026-10-31T13:00:00.000Z");
-    assert.equal(valueOf({ y: 2026, m: 10, d: 2, h: 9, min: 0 }, "zone", ny).toISOString(), "2026-11-02T14:00:00.000Z");
-    const plain = valueOf({ y: 2026, m: 11, d: 24, h: 0, min: 0 }, "plain", karachi);
-    assert.deepEqual(wallAt(plain, "plain", karachi), { y: 2026, m: 11, d: 24, h: 0, min: 0 });
+    assert.deepEqual(wallAt(new Date("2026-10-31T13:00:00Z"), "zone", ny), { y: 2026, m: 9, d: 31, h: 9, min: 0 });
+    assert.deepEqual(wallAt(new Date("2026-11-02T14:00:00Z"), "zone", ny), { y: 2026, m: 10, d: 2, h: 9, min: 0 });
+    // Date Only and Time Zone Independent values carry the stored clock in their UTC parts.
+    assert.deepEqual(wallAt(new Date("2026-12-20T09:00:00Z"), "plain", karachi), { y: 2026, m: 11, d: 20, h: 9, min: 0 });
+    // Values handed back carry the wall clock in their browser-local parts; the platform converts them.
+    const out = valueOf({ y: 2026, m: 11, d: 24, h: 16, min: 5 });
+    assert.deepEqual([out.getFullYear(), out.getMonth(), out.getDate(), out.getHours(), out.getMinutes()], [2026, 11, 24, 16, 5]);
     assert.equal(modeFor(1), "zone");
     assert.equal(modeFor(2), "plain");
     assert.equal(modeFor(3), "plain");

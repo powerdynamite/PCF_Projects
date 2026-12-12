@@ -236,13 +236,13 @@ export function wallAt(value: Date, mode: Mode, offset: (d: Date) => number): Wa
     return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate(), h: t.getUTCHours(), min: t.getUTCMinutes() };
 }
 
-/** The value to save for a wall clock time. Checks the offset twice so daylight saving changes land right. */
-export function valueOf(w: Wall, mode: Mode, offset: (d: Date) => number): Date {
-    if (mode === "plain") return new Date(Date.UTC(w.y, w.m, w.d, w.h, w.min));
-    const asUtc = stamp(w) + (w.h * 60 + w.min) * 60000;
-    let t = asUtc - offset(new Date(asUtc)) * 60000;
-    t = asUtc - offset(new Date(t)) * 60000;
-    return new Date(t);
+/**
+ * The value to hand back to the platform for a wall clock time. Reading and writing are not symmetric:
+ * the platform takes the browser-local parts of the returned date as the user's wall clock and converts
+ * them itself (seen live: 16:00Z returned from a UTC+5 browser was saved as 21:00 for a UTC user).
+ */
+export function valueOf(w: Wall): Date {
+    return new Date(w.y, w.m, w.d, w.h, w.min);
 }
 
 /** "UTC+05:00" */

@@ -77,6 +77,7 @@ export const DateTimeView: React.FC<DateTimeViewProps> = (p) => {
                         <Combobox
                             className={styles.combo}
                             freeform
+                            inlinePopup
                             disabled={disabled}
                             aria-label={`${p.ariaLabel} ${s("Time_Part")}`}
                             placeholder={p.masked ? "***" : s("Time_Placeholder")}
