@@ -220,7 +220,8 @@ export function timeSteps(step: number): number[] {
 /**
  * How a column's value maps to what the user sees.
  * "zone": the value is an instant; show it in the user's Dataverse time zone (User Local columns).
- * "plain": the value's browser-local parts are the stored date and time (Date Only and Time Zone Independent columns).
+ * "plain": the value's UTC parts are the stored date and time (Date Only and Time Zone Independent columns:
+ * PCF passes 09:00 stored as 09:00Z, whatever the browser's zone).
  */
 export type Mode = "zone" | "plain";
 
@@ -229,7 +230,7 @@ export const modeFor = (behavior: number | undefined): Mode => (behavior === 2 |
 /** The wall clock a value shows, `offset(value)` minutes ahead of UTC. */
 export function wallAt(value: Date, mode: Mode, offset: (d: Date) => number): Wall {
     if (mode === "plain") {
-        return { y: value.getFullYear(), m: value.getMonth(), d: value.getDate(), h: value.getHours(), min: value.getMinutes() };
+        return { y: value.getUTCFullYear(), m: value.getUTCMonth(), d: value.getUTCDate(), h: value.getUTCHours(), min: value.getUTCMinutes() };
     }
     const t = new Date(value.getTime() + offset(value) * 60000);
     return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate(), h: t.getUTCHours(), min: t.getUTCMinutes() };
@@ -237,7 +238,7 @@ export function wallAt(value: Date, mode: Mode, offset: (d: Date) => number): Wa
 
 /** The value to save for a wall clock time. Checks the offset twice so daylight saving changes land right. */
 export function valueOf(w: Wall, mode: Mode, offset: (d: Date) => number): Date {
-    if (mode === "plain") return new Date(w.y, w.m, w.d, w.h, w.min);
+    if (mode === "plain") return new Date(Date.UTC(w.y, w.m, w.d, w.h, w.min));
     const asUtc = stamp(w) + (w.h * 60 + w.min) * 60000;
     let t = asUtc - offset(new Date(asUtc)) * 60000;
     t = asUtc - offset(new Date(t)) * 60000;
