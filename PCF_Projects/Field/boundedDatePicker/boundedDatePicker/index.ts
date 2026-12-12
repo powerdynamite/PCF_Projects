@@ -56,7 +56,7 @@ export class boundedDatePicker implements ComponentFramework.ReactControl<IInput
             theme: context.fluentDesignLanguage?.tokenTheme ?? webLightTheme,
             getString: s,
             onChange: (d) => {
-                this.value = d ? valueOf({ ...d, h: 0, min: 0 }, mode, offset) : null;
+                this.value = d ? valueOf({ ...d, h: 0, min: 0 }) : null;
                 this.notifyOutputChanged();
             },
         });
