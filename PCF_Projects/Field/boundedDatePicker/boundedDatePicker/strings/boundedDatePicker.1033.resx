@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Control_Name" xml:space="preserve"><value>Bounded Date Picker</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>A date picker with an earliest and latest date, such as "today to 30 days from now". It says why a date can't be picked. Revamp of the boundedDatePicker by Daniel Montiel.</value></data>
+
+  <data name="Date_Name" xml:space="preserve"><value>Date</value></data>
+  <data name="Date_Desc" xml:space="preserve"><value>The Date Only column the control is placed on.</value></data>
+  <data name="Weeks_Name" xml:space="preserve"><value>Show week numbers</value></data>
+  <data name="Weeks_Desc" xml:space="preserve"><value>Show ISO week numbers in the calendar.</value></data>
+  <data name="MinDays_Name" xml:space="preserve"><value>Earliest date (days from today)</value></data>
+  <data name="MinDays_Desc" xml:space="preserve"><value>0 = today, -7 = a week ago, 1 = tomorrow. Leave empty for no earliest date.</value></data>
+  <data name="MaxDays_Name" xml:space="preserve"><value>Latest date (days from today)</value></data>
+  <data name="MaxDays_Desc" xml:space="preserve"><value>30 = 30 days from today, 0 = today. Leave empty for no latest date.</value></data>
+  <data name="RestrictMin_Name" xml:space="preserve"><value>Use "Earliest date (fixed or column)"</value></data>
+  <data name="RestrictMin_Desc" xml:space="preserve"><value>Yes to use the setting below. Kept from version 0.0.1.</value></data>
+  <data name="RestrictMax_Name" xml:space="preserve"><value>Use "Latest date (fixed or column)"</value></data>
+  <data name="RestrictMax_Desc" xml:space="preserve"><value>Yes to use the setting below. Kept from version 0.0.1.</value></data>
+  <data name="MinDate_Name" xml:space="preserve"><value>Earliest date (fixed or column)</value></data>
+  <data name="MinDate_Desc" xml:space="preserve"><value>A date, another date column, or a whole number of days from today. When both earliest dates are set, the later one is used.</value></data>
+  <data name="MaxDate_Name" xml:space="preserve"><value>Latest date (fixed or column)</value></data>
+  <data name="MaxDate_Desc" xml:space="preserve"><value>A date, another date column, or a whole number of days from today. When both latest dates are set, the earlier one is used.</value></data>
+  <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="No" xml:space="preserve"><value>No</value></data>
+
+  <data name="Placeholder" xml:space="preserve"><value>Pick or type a date ({0})</value></data>
+  <data name="Open_Calendar" xml:space="preserve"><value>Open calendar</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear date</value></data>
+  <data name="Prev_Month" xml:space="preserve"><value>Previous month</value></data>
+  <data name="Next_Month" xml:space="preserve"><value>Next month</value></data>
+  <data name="Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Week_Header" xml:space="preserve"><value>Wk</value></data>
+  <data name="Week_Header_Long" xml:space="preserve"><value>Week</value></data>
+  <data name="Week_Label" xml:space="preserve"><value>Week {0}</value></data>
+  <data name="Range_Both" xml:space="preserve"><value>Pick a date from {0} to {1}.</value></data>
+  <data name="Range_Min" xml:space="preserve"><value>Pick a date on or after {0}.</value></data>
+  <data name="Range_Max" xml:space="preserve"><value>Pick a date on or before {0}.</value></data>
+  <data name="Before_Min" xml:space="preserve"><value>Too early: the earliest date you can pick is {0}.</value></data>
+  <data name="After_Max" xml:space="preserve"><value>Too late: the latest date you can pick is {0}.</value></data>
+  <data name="Bad_Date" xml:space="preserve"><value>Couldn't read "{0}" as a date. Type it like {1}.</value></data>
+  <data name="Outside" xml:space="preserve"><value>The saved date is outside the dates you can pick now.</value></data>
+  <data name="Swapped" xml:space="preserve"><value>No date can be picked: the earliest date ({0}) is after the latest date ({1}). Check the control's settings.</value></data>
+</root>
