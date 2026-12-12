@@ -56,8 +56,9 @@ const useStyles = makeStyles({
         textDecorationLine: "line-through",
         ":hover": { backgroundColor: "transparent" },
     },
-    footer: { display: "flex", alignItems: "center", justifyContent: "space-between", columnGap: tokens.spacingHorizontalS },
-    message: { color: tokens.colorPaletteRedForeground1, maxWidth: "260px", minHeight: "16px" },
+    footer: { display: "flex", alignItems: "center", justifyContent: "flex-end" },
+    // As wide as the calendar, never wider: width 0 with min-width 100% wraps the text instead of growing the box.
+    message: { color: tokens.colorPaletteRedForeground1, width: 0, minWidth: "100%" },
 });
 
 const keyOf = (d: Day) => `${d.y}-${d.m}-${d.d}`;
@@ -71,7 +72,10 @@ export const Calendar: React.FC<CalendarProps> = (p) => {
     const buttons = React.useRef(new Map<string, HTMLButtonElement>());
 
     React.useEffect(() => {
-        if (keyboard) buttons.current.get(keyOf(focus))?.focus();
+        if (!keyboard) return;
+        // After the pop-up's focus trap, which moves focus to its first button when it opens.
+        const id = window.setTimeout(() => buttons.current.get(keyOf(focus))?.focus(), 0);
+        return () => window.clearTimeout(id);
     }, [focus, keyboard]);
 
     const weeks = monthGrid(focus.y, focus.m, p.firstDayOfWeek);
@@ -222,10 +226,10 @@ export const Calendar: React.FC<CalendarProps> = (p) => {
                     ))}
                 </tbody>
             </table>
+            <Caption1 className={styles.message} role="status">
+                {message}
+            </Caption1>
             <div className={styles.footer}>
-                <Caption1 className={styles.message} role="status">
-                    {message}
-                </Caption1>
                 <Button
                     appearance="subtle"
                     size="small"
