@@ -1,10 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <manifest>
-  <control namespace="ftk.customControls" constructor="datetimePicker" version="0.0.3" display-name-key="Control_Display_Name_Key" description-key="Control_Description_Key" control-type="standard">
-    <property name="datetimeValue" display-name-key="datetimeValue_Property_Display_Name_Key" description-key="datetimeValue_Property_Description_Key" of-type="DateAndTime.DateAndTime" usage="bound" required="true"/>
+  <!-- Same namespace, constructor and property name as 0.0.3, so forms using it upgrade in place. -->
+  <control namespace="ftk.customControls" constructor="datetimePicker" version="1.0.0"
+           display-name-key="Control_Display_Name_Key" description-key="Control_Description_Key"
+           control-type="virtual">
+
+    <property name="datetimeValue" display-name-key="datetimeValue_Property_Display_Name_Key" description-key="datetimeValue_Property_Description_Key"
+              of-type="DateAndTime.DateAndTime" usage="bound" required="true" />
+
+    <property name="timeStep" display-name-key="Step_Name" description-key="Step_Desc" of-type="Enum" usage="input" required="false">
+      <value name="m15" display-name-key="Step_15">15</value>
+      <value name="m30" display-name-key="Step_30" default="true">30</value>
+      <value name="m60" display-name-key="Step_60">60</value>
+    </property>
+    <property name="showWeekNumbers" display-name-key="Weeks_Name" description-key="Weeks_Desc" of-type="Enum" usage="input" required="false">
+      <value name="yes" display-name-key="Yes">yes</value>
+      <value name="no" display-name-key="No" default="true">no</value>
+    </property>
+
     <resources>
-      <code path="index.ts" order="1"/>
-      <resx path="strings/datetimePicker.1033.resx" version="1.0.0"/>
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/datetimePicker.1033.resx" version="1.0.0" />
     </resources>
   </control>
 </manifest>
