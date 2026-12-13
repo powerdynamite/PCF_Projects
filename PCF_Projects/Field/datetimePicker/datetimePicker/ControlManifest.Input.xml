@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <manifest>
   <!-- Same namespace, constructor and property name as 0.0.3, so forms using it upgrade in place. -->
-  <control namespace="ftk.customControls" constructor="datetimePicker" version="1.0.1"
+  <control namespace="ftk.customControls" constructor="datetimePicker" version="1.0.2"
            display-name-key="Control_Display_Name_Key" description-key="Control_Description_Key"
            control-type="virtual">
 

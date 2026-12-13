@@ -10,7 +10,7 @@ Pick a date from a calendar and a time from a list, for Date and Time columns. I
 
 ## What's new compared with the original
 
-| | Original (v0.0.3) | Revamp (v1.0.1) |
+| | Original (v0.0.3) | Revamp (v1.0.2) |
 |---|---|---|
 | UI library | Material UI v4 and React 17, bundled | Fluent UI v9 and React from the platform, follows the app's theme |
 | Time zone | Showed the time in UTC, so in UTC+5 a 9:00 meeting showed as 04:00 | The user's Dataverse time zone, as the standard control; a note when it differs from the computer's: "Times are in your Dataverse time zone (UTC+00:00), not this computer's (UTC+05:00)." Time Zone Independent columns are shown as stored |

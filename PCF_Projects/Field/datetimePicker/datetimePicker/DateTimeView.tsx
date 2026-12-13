@@ -18,6 +18,7 @@ const useStyles = makeStyles({
     date: { flexGrow: 3, flexBasis: "160px", minWidth: "160px" },
     time: { flexGrow: 2, flexBasis: "120px", minWidth: "120px" },
     combo: { width: "100%", minWidth: "120px" },
+    listbox: { maxHeight: "260px" },
 });
 
 export const DateTimeView: React.FC<DateTimeViewProps> = (p) => {
@@ -77,7 +78,6 @@ export const DateTimeView: React.FC<DateTimeViewProps> = (p) => {
                         <Combobox
                             className={styles.combo}
                             freeform
-                            inlinePopup
                             disabled={disabled}
                             aria-label={`${p.ariaLabel} ${s("Time_Part")}`}
                             placeholder={p.masked ? "***" : s("Time_Placeholder")}
@@ -85,6 +85,12 @@ export const DateTimeView: React.FC<DateTimeViewProps> = (p) => {
                             selectedOptions={currentMinutes !== undefined ? [String(currentMinutes)] : []}
                             onChange={(e) => setTimeDraft(e.target.value)}
                             onOptionSelect={(_, d) => {
+                                // Tab or a click outside also "selects" the highlighted option: typed text that reads as a time wins.
+                                const typed = timeDraft !== undefined ? parseTime(timeDraft, p.names) : undefined;
+                                if (typed) {
+                                    setTime(typed.h, typed.min);
+                                    return;
+                                }
                                 if (d.optionValue === undefined) return;
                                 const t = Number(d.optionValue);
                                 setTime(Math.floor(t / 60), t % 60);
@@ -93,7 +99,10 @@ export const DateTimeView: React.FC<DateTimeViewProps> = (p) => {
                             onKeyDown={(e) => {
                                 if (e.key === "Enter" && timeDraft !== undefined) commitTyped();
                             }}
-                            listbox={{ style: { maxHeight: "260px" } }}
+                            // Keep the list under (or over) the box: a full day of times doesn't fit either way, and
+                            // Fluent then moved it beside the box. autoSize shrinks it to the room there is.
+                            positioning={{ position: "below", align: "start", autoSize: "height", fallbackPositions: ["above-start"] }}
+                            listbox={{ className: styles.listbox }}
                         >
                             {options.map((o) => (
                                 <Option key={o.t} value={String(o.t)} text={o.text}>
