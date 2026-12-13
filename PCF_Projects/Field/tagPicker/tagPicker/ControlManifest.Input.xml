@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="how2PowerPlatform" constructor="tagPicker" version="0.0.1" display-name-key="tagPicker" description-key="tagPicker description" control-type="standard">
-    <!-- property node identifies a specific, configurable piece of data that the control expects from CDS -->
-    <property name="textField" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type="SingleLine.Text" usage="bound" required="true" />
-    <!-- 
-      Property node's of-type attribute can be of-type-group attribute. 
-      Example:
-      <type-group name="numbers">
-        <type>Whole.None</type>
-        <type>Currency</type>
-        <type>FP</type>
-        <type>Decimal</type>
-      </type-group>
-      <property name="sampleProperty" display-name-key="Property_Display_Key" description-key="Property_Desc_Key" of-type-group="numbers" usage="bound" required="true" />
-    -->
+  <!-- PcfRevamp namespace, as the Color Picker revamp in this repository. The 0.0.1 sample never saved its column, so nothing depends on its old name. -->
+  <control namespace="PcfRevamp" constructor="TagPicker" version="1.0.4"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
+    <property name="textField" display-name-key="Field_Name" description-key="Field_Desc"
+              of-type="SingleLine.Text" usage="bound" required="true" />
+
+    <!-- New in 1.0.0 -->
+    <property name="suggestions" display-name-key="Suggestions_Name" description-key="Suggestions_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="allowNew" display-name-key="AllowNew_Name" description-key="AllowNew_Desc"
+              of-type="Enum" usage="input" required="false" default-value="yes">
+      <value name="yes" display-name-key="Option_Yes">yes</value>
+      <value name="no" display-name-key="Option_No">no</value>
+    </property>
+    <property name="maxTags" display-name-key="Max_Name" description-key="Max_Desc"
+              of-type="Whole.None" usage="input" required="false" />
+    <property name="separator" display-name-key="Separator_Name" description-key="Separator_Desc"
+              of-type="Enum" usage="input" required="false" default-value="semicolon">
+      <value name="semicolon" display-name-key="Separator_Semicolon">semicolon</value>
+      <value name="comma" display-name-key="Separator_Comma">comma</value>
+    </property>
+    <property name="placeholder" display-name-key="Placeholder_Name" description-key="Placeholder_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+
+
     <resources>
-      <code path="index.ts" order="1"/>
-      <!-- UNCOMMENT TO ADD MORE RESOURCES
-      <css path="css/tagPicker.css" order="1" />
-      <resx path="strings/tagPicker.1033.resx" version="1.0.0" />
-      -->
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/TagPicker.1033.resx" version="1.0.0" />
     </resources>
-    <!-- UNCOMMENT TO ENABLE THE SPECIFIED API
-    <feature-usage>
-      <uses-feature name="Device.captureAudio" required="true" />
-      <uses-feature name="Device.captureImage" required="true" />
-      <uses-feature name="Device.captureVideo" required="true" />
-      <uses-feature name="Device.getBarcodeValue" required="true" />
-      <uses-feature name="Device.getCurrentPosition" required="true" />
-      <uses-feature name="Device.pickFile" required="true" />
-      <uses-feature name="Utility" required="true" />
-      <uses-feature name="WebAPI" required="true" />
-    </feature-usage>
-    -->
   </control>
 </manifest>

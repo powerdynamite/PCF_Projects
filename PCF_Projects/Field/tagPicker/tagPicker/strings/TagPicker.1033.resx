@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Control_Name" xml:space="preserve"><value>Tag Picker</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>Type or paste tags into a text column; they are saved as one value separated by semicolons or commas. Revamp of the tagPicker sample by Daniel Montiel.</value></data>
+
+  <data name="Field_Name" xml:space="preserve"><value>Text column</value></data>
+  <data name="Field_Desc" xml:space="preserve"><value>The single line of text column that stores the tags. Give it room: tags and separators count towards its maximum length.</value></data>
+  <data name="Suggestions_Name" xml:space="preserve"><value>Suggested tags</value></data>
+  <data name="Suggestions_Desc" xml:space="preserve"><value>Optional. Tags offered as you type, separated by commas or semicolons.</value></data>
+  <data name="AllowNew_Name" xml:space="preserve"><value>Allow new tags</value></data>
+  <data name="AllowNew_Desc" xml:space="preserve"><value>Yes: any tag can be typed. No: only the suggested tags can be picked.</value></data>
+  <data name="Max_Name" xml:space="preserve"><value>Maximum number of tags</value></data>
+  <data name="Max_Desc" xml:space="preserve"><value>Optional. Leave empty or 0 for no limit.</value></data>
+  <data name="Separator_Name" xml:space="preserve"><value>Saved with</value></data>
+  <data name="Separator_Desc" xml:space="preserve"><value>How tags are separated in the column. Both are read either way.</value></data>
+  <data name="Separator_Semicolon" xml:space="preserve"><value>Semicolons (a; b)</value></data>
+  <data name="Separator_Comma" xml:space="preserve"><value>Commas (a, b)</value></data>
+  <data name="Placeholder_Name" xml:space="preserve"><value>Placeholder</value></data>
+  <data name="Placeholder_Desc" xml:space="preserve"><value>Text in the empty box. Leave empty for "Type a tag and press Enter".</value></data>
+  <data name="Option_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Option_No" xml:space="preserve"><value>No</value></data>
+
+  <data name="Placeholder" xml:space="preserve"><value>Type a tag and press Enter</value></data>
+  <data name="Full" xml:space="preserve"><value>Maximum number of tags reached</value></data>
+  <data name="Add_New" xml:space="preserve"><value>Add "{0}"</value></data>
+  <data name="Already_Added" xml:space="preserve"><value>Already added: {0}.</value></data>
+  <data name="Limit_Reached" xml:space="preserve"><value>Not added (limit reached): {0}.</value></data>
+  <data name="Pick_From_List" xml:space="preserve"><value>Only tags from the list can be added.</value></data>
+  <data name="Tags_Label" xml:space="preserve"><value>Tags</value></data>
+  <data name="No_Tags" xml:space="preserve"><value>No tags</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Count" xml:space="preserve"><value>{0} of {1} tags</value></data>
+</root>
